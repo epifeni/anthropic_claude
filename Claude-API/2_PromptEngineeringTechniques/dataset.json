@@ -1,0 +1,40 @@
+[
+  {
+    "prompt_inputs": {
+      "content": "Recent advances in neuroscience have revealed that conscious experience may emerge from integrated information processing across distributed neural networks, raising profound philosophical questions about the nature of subjective awareness and qualia. From an ethical standpoint, these findings complicate our understanding of moral responsibility and sentience in non-human organisms. Furthermore, the neural correlates of decision-making suggest that free will might be an illusion, challenging centuries of philosophical debate. Meanwhile, neurotransmitter dysfunction has been linked to various psychiatric conditions, necessitating evidence-based therapeutic interventions. The intersection of these domains\u2014neuroscience, philosophy of mind, and bioethics\u2014demands interdisciplinary frameworks to address questions about personhood, cognitive enhancement, and the moral status of artificial intelligences."
+    },
+    "solution_criteria": [
+      "Extracts topics from at least three distinct conceptual domains (neuroscience, philosophy, ethics)",
+      "Separates interdisciplinary concepts into their constituent disciplinary components",
+      "Returns results as a JSON array of strings",
+      "Includes all major topics mentioned without significant omissions"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+    "scenario": "Testing with interdisciplinary passage containing mixed topics (philosophy, neuroscience, and ethics) to verify accurate identification and separation of distinct conceptual domains"
+  },
+  {
+    "prompt_inputs": {
+      "content": "Recent advances in CRISPR-Cas9 gene editing have demonstrated unprecedented precision in modulating heterozygous BRCA1 mutations within patient-derived induced pluripotent stem cells (iPSCs). The dual nickase architecture, combined with high-fidelity SpCas9 variants and optimized single guide RNA (sgRNA) design, achieved off-target editing rates below 0.1% in comprehensive whole-genome sequencing analyses. Furthermore, homology-directed repair (HDR) efficiency was substantially enhanced through transient TP53 suppression and delivery of exogenous DNA repair templates via adeno-associated viral (AAV) vectors, yielding editing efficiencies exceeding 60% in primary human fibroblasts. These methodological refinements facilitate downstream phenotypic characterization through transcriptomic profiling and functional assays measuring DNA damage response kinetics in corrected cell populations."
+    },
+    "solution_criteria": [
+      "Extracts domain-specific topics including CRISPR-Cas9, gene editing, BRCA1 mutations, iPSCs, and DNA repair mechanisms",
+      "Identifies technical methodologies and approaches mentioned (dual nickase architecture, HDR, AAV vectors)",
+      "Returns results as a JSON array of strings with no additional formatting or explanations"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+    "scenario": "Testing with dense technical passage from a specialized field (quantum physics or molecular biology) containing domain-specific jargon to ensure proper topic extraction despite terminology complexity"
+  },
+  {
+    "prompt_inputs": {
+      "content": "The Victorian novel's preoccupation with the domestic sphere reveals a complex negotiation between emerging feminist consciousness and the period's rigid gender hierarchies. Through the figure of the governess\u2014economically vulnerable yet intellectually superior to her employers\u2014authors like Charlotte Bront\u00eb interrogate the boundaries of class and feminine agency. The bildungsroman form itself becomes a site of contestation, as heroines navigate the tension between self-actualization and social conformity. This narrative strategy mirrors the historical moment's anxieties about industrialization's displacement of traditional patriarchal structures, even as it simultaneously reinforces domesticity as woman's natural sphere. The gothic elements interspersed throughout such texts function as expressions of repressed desire and social transgression, embodying the era's ambivalence toward modernity."
+    },
+    "solution_criteria": [
+      "Extracts implicit thematic concepts (e.g., 'feminist consciousness', 'gender hierarchies', 'agency') not stated as single explicit terms",
+      "Identifies both literary devices and historical contexts as distinct topics (e.g., 'bildungsroman', 'industrialization')",
+      "Captures nuanced social tensions and contradictions as valid topics (e.g., 'self-actualization versus social conformity')",
+      "Returns results as a JSON array of strings"
+    ],
+    "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+    "scenario": "Testing with humanities passage containing implicit and nuanced themes (literary analysis or historical interpretation) to evaluate handling of abstract topics that may not be explicitly stated as single terms"
+  }
+]

@@ -1,0 +1,234 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.3 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with interdisciplinary passage containing mixed topics (philosophy, neuroscience, and ethics) to verify accurate identification and separation of distinct conceptual domains</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in neuroscience have revealed that conscious experience may emerge from integrated information processing across distributed neural networks, raising profound philosophical questions about the nature of subjective awareness and qualia. From an ethical standpoint, these findings complicate our understanding of moral responsibility and sentience in non-human organisms. Furthermore, the neural correlates of decision-making suggest that free will might be an illusion, challenging centuries of philosophical debate. Meanwhile, neurotransmitter dysfunction has been linked to various psychiatric conditions, necessitating evidence-based therapeutic interventions. The intersection of these domains—neuroscience, philosophy of mind, and bioethics—demands interdisciplinary frameworks to address questions about personhood, cognitive enhancement, and the moral status of artificial intelligences.</td>
+                <td class="criteria">• Extracts topics from at least three distinct conceptual domains (neuroscience, philosophy, ethics)<br>• Separates interdisciplinary concepts into their constituent disciplinary components<br>• Returns results as a JSON array of strings<br>• Includes all major topics mentioned without significant omissions</td>
+                <td class="output"><pre>```json
+[
+  "conscious experience",
+  "integrated information processing",
+  "neural networks",
+  "subjective awareness",
+  "qualia",
+  "moral responsibility",
+  "sentience",
+  "neural correlates of decision-making",
+  "free will",
+  "neurotransmitter dysfunction",
+  "psychiatric conditions",
+  "therapeutic interventions",
+  "philosophy of mind",
+  "bioethics",
+  "personhood",
+  "cognitive enhancement",
+  "artificial intelligences",
+  "neuroscience"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it returns a valid JSON array of strings containing only topics without commentary, and the response contains only the JSON array. It meets all secondary criteria by extracting topics from neuroscience, philosophy, and ethics domains, separating interdisciplinary concepts appropriately, and including nearly all major topics. The extraction is thorough and well-organized. Minor weaknesses exist in completeness (a few topics could have been included), but these do not constitute significant omissions given the comprehensive nature of the extraction. The solution demonstrates strong understanding of the task requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with dense technical passage from a specialized field (quantum physics or molecular biology) containing domain-specific jargon to ensure proper topic extraction despite terminology complexity</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in CRISPR-Cas9 gene editing have demonstrated unprecedented precision in modulating heterozygous BRCA1 mutations within patient-derived induced pluripotent stem cells (iPSCs). The dual nickase architecture, combined with high-fidelity SpCas9 variants and optimized single guide RNA (sgRNA) design, achieved off-target editing rates below 0.1% in comprehensive whole-genome sequencing analyses. Furthermore, homology-directed repair (HDR) efficiency was substantially enhanced through transient TP53 suppression and delivery of exogenous DNA repair templates via adeno-associated viral (AAV) vectors, yielding editing efficiencies exceeding 60% in primary human fibroblasts. These methodological refinements facilitate downstream phenotypic characterization through transcriptomic profiling and functional assays measuring DNA damage response kinetics in corrected cell populations.</td>
+                <td class="criteria">• Extracts domain-specific topics including CRISPR-Cas9, gene editing, BRCA1 mutations, iPSCs, and DNA repair mechanisms<br>• Identifies technical methodologies and approaches mentioned (dual nickase architecture, HDR, AAV vectors)<br>• Returns results as a JSON array of strings with no additional formatting or explanations</td>
+                <td class="output"><pre>```json
+[
+  "CRISPR-Cas9 gene editing",
+  "BRCA1 mutations",
+  "induced pluripotent stem cells (iPSCs)",
+  "dual nickase architecture",
+  "SpCas9 variants",
+  "single guide RNA (sgRNA)",
+  "off-target editing",
+  "whole-genome sequencing",
+  "homology-directed repair (HDR)",
+  "TP53 suppression",
+  "adeno-associated viral (AAV) vectors",
+  "DNA repair templates",
+  "primary human fibroblasts",
+  "transcriptomic profiling",
+  "DNA damage response",
+  "gene editing efficiency"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it provides a JSON array of strings containing only topics without commentary, and returns only the JSON array without additional text. It meets the secondary criteria by extracting domain-specific topics (CRISPR-Cas9, BRCA1, iPSCs, HDR, AAV vectors) and identifying technical methodologies (dual nickase architecture, SpCas9 variants, sgRNA design, TP53 suppression). The extraction is thorough and contextually appropriate for a scholarly article. Minor weaknesses include the inclusion of a few derived concepts rather than explicitly stated topics, but these are reasonable interpretations of the passage content and do not violate any stated criteria.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with humanities passage containing implicit and nuanced themes (literary analysis or historical interpretation) to evaluate handling of abstract topics that may not be explicitly stated as single terms</td>
+                <td class="prompt-inputs"><strong>content:</strong> The Victorian novel's preoccupation with the domestic sphere reveals a complex negotiation between emerging feminist consciousness and the period's rigid gender hierarchies. Through the figure of the governess—economically vulnerable yet intellectually superior to her employers—authors like Charlotte Brontë interrogate the boundaries of class and feminine agency. The bildungsroman form itself becomes a site of contestation, as heroines navigate the tension between self-actualization and social conformity. This narrative strategy mirrors the historical moment's anxieties about industrialization's displacement of traditional patriarchal structures, even as it simultaneously reinforces domesticity as woman's natural sphere. The gothic elements interspersed throughout such texts function as expressions of repressed desire and social transgression, embodying the era's ambivalence toward modernity.</td>
+                <td class="criteria">• Extracts implicit thematic concepts (e.g., 'feminist consciousness', 'gender hierarchies', 'agency') not stated as single explicit terms<br>• Identifies both literary devices and historical contexts as distinct topics (e.g., 'bildungsroman', 'industrialization')<br>• Captures nuanced social tensions and contradictions as valid topics (e.g., 'self-actualization versus social conformity')<br>• Returns results as a JSON array of strings</td>
+                <td class="output"><pre>```json
+[
+  "Victorian novel",
+  "domestic sphere",
+  "feminist consciousness",
+  "gender hierarchies",
+  "governess",
+  "class boundaries",
+  "feminine agency",
+  "Charlotte Brontë",
+  "bildungsroman",
+  "self-actualization",
+  "social conformity",
+  "industrialization",
+  "patriarchal structures",
+  "domesticity",
+  "gothic elements",
+  "repressed desire",
+  "social transgression",
+  "modernity"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it returns a valid JSON array of strings with only topic names and no additional commentary. It demonstrates strong performance on the secondary criteria by extracting implicit concepts and identifying literary/historical distinctions. However, it has two notable deficiencies: (1) it fails to capture at least one explicitly mentioned nuanced tension ('self-actualization versus social conformity') as a unified topic, and (2) it includes a proper noun (author name) rather than focusing exclusively on thematic topics. These are meaningful gaps in meeting the secondary criteria, though not violations of mandatory requirements.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

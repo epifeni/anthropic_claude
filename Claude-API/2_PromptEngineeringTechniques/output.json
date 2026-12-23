@@ -1,0 +1,55 @@
+[
+  {
+    "output": "```json\n[\n  \"conscious experience\",\n  \"integrated information processing\",\n  \"neural networks\",\n  \"subjective awareness\",\n  \"qualia\",\n  \"moral responsibility\",\n  \"sentience\",\n  \"neural correlates of decision-making\",\n  \"free will\",\n  \"neurotransmitter dysfunction\",\n  \"psychiatric conditions\",\n  \"therapeutic interventions\",\n  \"philosophy of mind\",\n  \"bioethics\",\n  \"personhood\",\n  \"cognitive enhancement\",\n  \"artificial intelligences\",\n  \"neuroscience\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent advances in neuroscience have revealed that conscious experience may emerge from integrated information processing across distributed neural networks, raising profound philosophical questions about the nature of subjective awareness and qualia. From an ethical standpoint, these findings complicate our understanding of moral responsibility and sentience in non-human organisms. Furthermore, the neural correlates of decision-making suggest that free will might be an illusion, challenging centuries of philosophical debate. Meanwhile, neurotransmitter dysfunction has been linked to various psychiatric conditions, necessitating evidence-based therapeutic interventions. The intersection of these domains\u2014neuroscience, philosophy of mind, and bioethics\u2014demands interdisciplinary frameworks to address questions about personhood, cognitive enhancement, and the moral status of artificial intelligences."
+      },
+      "solution_criteria": [
+        "Extracts topics from at least three distinct conceptual domains (neuroscience, philosophy, ethics)",
+        "Separates interdisciplinary concepts into their constituent disciplinary components",
+        "Returns results as a JSON array of strings",
+        "Includes all major topics mentioned without significant omissions"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+      "scenario": "Testing with interdisciplinary passage containing mixed topics (philosophy, neuroscience, and ethics) to verify accurate identification and separation of distinct conceptual domains"
+    },
+    "score": 9,
+    "reasoning": "The solution fully satisfies all mandatory requirements: it returns a valid JSON array of strings containing only topics without commentary, and the response contains only the JSON array. It meets all secondary criteria by extracting topics from neuroscience, philosophy, and ethics domains, separating interdisciplinary concepts appropriately, and including nearly all major topics. The extraction is thorough and well-organized. Minor weaknesses exist in completeness (a few topics could have been included), but these do not constitute significant omissions given the comprehensive nature of the extraction. The solution demonstrates strong understanding of the task requirements."
+  },
+  {
+    "output": "```json\n[\n  \"CRISPR-Cas9 gene editing\",\n  \"BRCA1 mutations\",\n  \"induced pluripotent stem cells (iPSCs)\",\n  \"dual nickase architecture\",\n  \"SpCas9 variants\",\n  \"single guide RNA (sgRNA)\",\n  \"off-target editing\",\n  \"whole-genome sequencing\",\n  \"homology-directed repair (HDR)\",\n  \"TP53 suppression\",\n  \"adeno-associated viral (AAV) vectors\",\n  \"DNA repair templates\",\n  \"primary human fibroblasts\",\n  \"transcriptomic profiling\",\n  \"DNA damage response\",\n  \"gene editing efficiency\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent advances in CRISPR-Cas9 gene editing have demonstrated unprecedented precision in modulating heterozygous BRCA1 mutations within patient-derived induced pluripotent stem cells (iPSCs). The dual nickase architecture, combined with high-fidelity SpCas9 variants and optimized single guide RNA (sgRNA) design, achieved off-target editing rates below 0.1% in comprehensive whole-genome sequencing analyses. Furthermore, homology-directed repair (HDR) efficiency was substantially enhanced through transient TP53 suppression and delivery of exogenous DNA repair templates via adeno-associated viral (AAV) vectors, yielding editing efficiencies exceeding 60% in primary human fibroblasts. These methodological refinements facilitate downstream phenotypic characterization through transcriptomic profiling and functional assays measuring DNA damage response kinetics in corrected cell populations."
+      },
+      "solution_criteria": [
+        "Extracts domain-specific topics including CRISPR-Cas9, gene editing, BRCA1 mutations, iPSCs, and DNA repair mechanisms",
+        "Identifies technical methodologies and approaches mentioned (dual nickase architecture, HDR, AAV vectors)",
+        "Returns results as a JSON array of strings with no additional formatting or explanations"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+      "scenario": "Testing with dense technical passage from a specialized field (quantum physics or molecular biology) containing domain-specific jargon to ensure proper topic extraction despite terminology complexity"
+    },
+    "score": 9,
+    "reasoning": "The solution fully satisfies all mandatory requirements: it provides a JSON array of strings containing only topics without commentary, and returns only the JSON array without additional text. It meets the secondary criteria by extracting domain-specific topics (CRISPR-Cas9, BRCA1, iPSCs, HDR, AAV vectors) and identifying technical methodologies (dual nickase architecture, SpCas9 variants, sgRNA design, TP53 suppression). The extraction is thorough and contextually appropriate for a scholarly article. Minor weaknesses include the inclusion of a few derived concepts rather than explicitly stated topics, but these are reasonable interpretations of the passage content and do not violate any stated criteria."
+  },
+  {
+    "output": "```json\n[\n  \"Victorian novel\",\n  \"domestic sphere\",\n  \"feminist consciousness\",\n  \"gender hierarchies\",\n  \"governess\",\n  \"class boundaries\",\n  \"feminine agency\",\n  \"Charlotte Bront\u00eb\",\n  \"bildungsroman\",\n  \"self-actualization\",\n  \"social conformity\",\n  \"industrialization\",\n  \"patriarchal structures\",\n  \"domesticity\",\n  \"gothic elements\",\n  \"repressed desire\",\n  \"social transgression\",\n  \"modernity\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The Victorian novel's preoccupation with the domestic sphere reveals a complex negotiation between emerging feminist consciousness and the period's rigid gender hierarchies. Through the figure of the governess\u2014economically vulnerable yet intellectually superior to her employers\u2014authors like Charlotte Bront\u00eb interrogate the boundaries of class and feminine agency. The bildungsroman form itself becomes a site of contestation, as heroines navigate the tension between self-actualization and social conformity. This narrative strategy mirrors the historical moment's anxieties about industrialization's displacement of traditional patriarchal structures, even as it simultaneously reinforces domesticity as woman's natural sphere. The gothic elements interspersed throughout such texts function as expressions of repressed desire and social transgression, embodying the era's ambivalence toward modernity."
+      },
+      "solution_criteria": [
+        "Extracts implicit thematic concepts (e.g., 'feminist consciousness', 'gender hierarchies', 'agency') not stated as single explicit terms",
+        "Identifies both literary devices and historical contexts as distinct topics (e.g., 'bildungsroman', 'industrialization')",
+        "Captures nuanced social tensions and contradictions as valid topics (e.g., 'self-actualization versus social conformity')",
+        "Returns results as a JSON array of strings"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly journal article into a JSON array of strings",
+      "scenario": "Testing with humanities passage containing implicit and nuanced themes (literary analysis or historical interpretation) to evaluate handling of abstract topics that may not be explicitly stated as single terms"
+    },
+    "score": 7,
+    "reasoning": "The solution meets all mandatory requirements: it returns a valid JSON array of strings with only topic names and no additional commentary. It demonstrates strong performance on the secondary criteria by extracting implicit concepts and identifying literary/historical distinctions. However, it has two notable deficiencies: (1) it fails to capture at least one explicitly mentioned nuanced tension ('self-actualization versus social conformity') as a unified topic, and (2) it includes a proper noun (author name) rather than focusing exclusively on thematic topics. These are meaningful gaps in meeting the secondary criteria, though not violations of mandatory requirements."
+  }
+]

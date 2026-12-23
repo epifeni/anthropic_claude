@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Write a Python function that takes an S3 bucket name and returns the number of objects stored in that bucket using boto3, handling pagination so that buckets with more than 1,000 objects are counted correctly.",
+    "solution_criteria": "Uses boto3 (e.g., a client or paginator such as list_objects_v2 with get_paginator). Handles pagination rather than relying on a single list_objects_v2 call, which returns at most 1,000 keys. Returns an integer count. Takes the bucket name as a parameter. Does not hardcode credentials or region. Handles or reasonably propagates errors such as a nonexistent bucket.",
+    "format": "python"
+  },
+  {
+    "task": "Create a JSON IAM policy document that allows read-only access (s3:GetObject and s3:ListBucket) to the bucket 'analytics-reports' and all objects within it, and nothing else.",
+    "solution_criteria": "Valid JSON with a Version of \"2012-10-17\" and a Statement array. s3:ListBucket is scoped to the bucket ARN 'arn:aws:s3:::analytics-reports'. s3:GetObject is scoped to 'arn:aws:s3:::analytics-reports/*'. Effect is \"Allow\". No wildcard actions (such as s3:*) and no additional permissions or resources beyond what was requested.",
+    "format": "json"
+  },
+  {
+    "task": "Write a regular expression that matches valid Amazon EC2 instance IDs, which consist of the prefix 'i-' followed by either 8 or 17 lowercase hexadecimal characters, and must match the entire string.",
+    "solution_criteria": "Matches strings like 'i-1234abcd' (8 hex characters) and 'i-1234567890abcdef0' (17 hex characters). Rejects IDs with the wrong length (e.g., 9 to 16 or more than 17 hex characters), uppercase letters, non-hex characters, or a missing 'i-' prefix. Uses anchors (^ and $) or equivalent full-string matching. Does not match partial strings within longer inputs.",
+    "format": "regex"
+  }
+]
